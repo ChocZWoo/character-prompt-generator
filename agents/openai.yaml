@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character Prompt Generator"
+  short_description: "根据角色想法或设定生成适用于不同图像生成工具的中英文提示词"
+  default_prompt: "使用 $character-prompt-generator，根据我的角色想法或设定写一组适用于图像生成工具的中英文提示词。"
