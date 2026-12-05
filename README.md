@@ -19,15 +19,10 @@ The skill separates supplied facts from added design decisions. Plot events help
 
 ## What you receive
 
-Each prompt has three labeled sections in both languages:
+- **Original character image.** By default, the skill writes a Midjourney text-to-image prompt. Short visual descriptions bring together the character’s appearance, style, pose, and framing.
+- **Character sheet.** By default, the skill writes a Nano Banana 2 edit prompt for a selected character image. The sheet shows the full body from the front on the left, the full body from behind in the center, and a front-facing facial close-up on the right. The two standing figures use the same scale and ground line. [Bilingual character sheet template](references/character-board.md)
 
-| Chinese | English | Contents |
-| --- | --- | --- |
-| 内容 | Content | Visible appearance, structure, clothing, colors, and props |
-| 风格 | Style | Requested or referenced visual treatment |
-| 造型构图 | Form and composition | Pose, framing, viewpoint, lighting, and background |
-
-One character receives one complete prompt per language. Separate designs each receive a bilingual pair. Multiple characters sharing one image receive one combined prompt per language, defining positions, relative sizes, and distinguishing features.
+Each requested image gets a Chinese prompt and a matching English prompt. If you request both an original and a sheet, use the first prompt to generate the character, then use the selected image with the sheet prompt. Separate character designs each get their own pair. A group image gets one pair describing the characters together.
 
 ## Working with references
 
@@ -35,29 +30,29 @@ For a new design, provide a readable style reference or explicitly say you have 
 
 Identify each image's role: clothing, for example, or only color and brushwork. Style references do not automatically transfer characters, costumes, or stories. Revisions reuse the confirmed reference choice, including “no reference.” New subjects require a fresh check unless you explicitly reuse that choice.
 
-Without a style reference or a specified style, the Style section uses neutral visual goals such as clear contours, orderly colors, and restrained texture.
+Without a style reference or a specified style, the prompt describes clear contours, an orderly palette, and restrained texture.
 
-## Defaults you can override
+## Character design images
 
-- Full-body, natural static presentation, with a stable pose appropriate to the creature's anatomy.
+- The character stands naturally, with the full body in frame and the feet grounded according to its anatomy.
 - Still hair, fur, tails, and clothing; clear limb silhouettes and visible props.
-- Soft, even lighting, recognizable original colors, and a simple neutral background.
+- A solid cream-white background and soft, even ambient lighting keep the original colors visible.
 - Readable structure before decoration, while preserving requested stylistic features.
 
-Explicit requests for action, framing, lighting, backgrounds, or artistic exploration take precedence. The skill does not automatically turn every design into realism or a 3D render.
+For a story illustration, specify the action and framing you want. Design images and sheets preserve the requested visual style.
 
 Specific cultural clothing and design details remain valid subjects. Country, regional, cultural, or historical-period labels are included in the prompt only when you explicitly request their inclusion. They are not inferred from names or automatically copied from background material. Visual age and life stage are retained.
 
 ## Tool adaptation
 
-Output uses ordinary natural language. Name a tool for format adaptation. Aspect ratios, model versions, and parameters are not added automatically. Tool-specific settings and exclusion fields require your request and tool support; uncertain syntax requires checking its documentation.
+Name a platform for a particular step to use its prompt format. A reference used only for style still counts as a new image. Each prompt is titled by character and purpose, with a separate language heading. The default output omits platform labels, aspect-ratio parameters, and ratio recommendations.
 
 This repository provides instructions for writing prompts, not an image-generation backend.
 
 ## Installation
 
 1. Download this repository and keep its contents in a folder named `character-prompt-generator`.
-2. Copy the complete folder into your host's configured skills directory, preserving `SKILL.md` and `agents/`.
+2. Copy the complete folder into your host's configured skills directory, including `SKILL.md`, `agents/`, and `references/`.
 3. Use your host's skill discovery or loading mechanism. The exact directory and activation method depend on the host.
 
 Preserve customized copies and compare changes before replacing files. Invoke `$character-prompt-generator` where supported; otherwise use your host's skill selector.
@@ -102,20 +97,12 @@ proportions, colors, and pose unchanged.
 
 ## Short output illustration
 
-Illustrative text only: no image was generated or validated for modeling.
-
 ```text
-内容：一只白身黑尾的四足小兽，头部长有一根角，药包稳妥固定在身体侧面。
-风格：轮廓清楚，配色有序，纹理适量，材质分区明确。
-造型构图：平视全身展示，四足自然着地，尾巴与后腿轮廓分离，柔和均匀照明，简洁中性背景。
+一只白身黑尾的四足小兽自然站立，头上长着一根角，侧腹系着药包。尾巴与后腿的轮廓彼此分开。平视全身，四足着地。纯色奶油白背景，柔和均匀的环境光照，皮毛与药包的纹理清楚可辨。
 ```
 
 ```text
-Content: A small four-legged creature with a white body, a black tail,
-one horn on its head, and a medicine satchel secured at its side.
-Style: Clear contours, orderly colors, restrained texture, and distinct material areas.
-Form and composition: Eye-level full-body view, paws resting naturally on the ground,
-tail silhouette separated from the hind legs, soft even lighting, simple neutral background.
+A small white creature with a black tail and a single horn stands naturally on all four feet. A medicine satchel is fastened at its flank. The tail falls clear of the hind legs. Frame the full body at eye level against a solid cream-white background. Soft, even ambient lighting reveals the textures of the fur and the satchel.
 ```
 
 ## Limits and repository contents
@@ -126,6 +113,7 @@ A prompt cannot guarantee correct anatomy, consistent views, or production-ready
 character-prompt-generator/
 ├── SKILL.md
 ├── agents/openai.yaml
+├── references/character-board.md
 ├── README.md
 ├── README.zh-CN.md
 ├── .gitattributes

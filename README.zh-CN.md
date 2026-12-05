@@ -19,15 +19,10 @@
 
 ## 会得到什么
 
-每条提示词均提供中文和英文版本，各包含三个带标签的区域：
+- **角色原图。** 未指定平台时，按 Midjourney 的文生图规范写。用简洁的描述把角色外形、画风、姿势和构图写进同一条提示词。
+- **角色板。** 默认按 Nano Banana 2 的图像编辑规范写，以选定的角色原图为输入。左侧是全身正视图，中间是全身背视图，右侧是正面面部特写。前两幅站姿像大小一致，脚底对齐。[中英文角色板编辑模板](references/character-board.md)
 
-| 中文 | 英文 | 内容 |
-| --- | --- | --- |
-| 内容 | Content | 可见外貌、身体结构、服装、配色与道具 |
-| 风格 | Style | 用户指定或参考图提供的画面表现 |
-| 造型构图 | Form and composition | 姿势、取景、视角、照明与背景 |
-
-单个角色每种语言各交付一条完整提示词。多个角色分别设计时，每个角色各有一组中英文提示词。多人同框时，每种语言仍是一条完整提示词，在其中明确角色位置、相对大小和可区分的特征。
+每项都有可独立复制、语义一致的中文和英文提示词。同时要求原图和角色板时，先用原图提示词生成角色，再用选定的图配合角色板编辑词。多个角色分别设计时，每个角色各有一组。多人同框时，每种语言用一条提示词说明各角色的位置与特征。
 
 ## 如何使用参考图
 
@@ -35,29 +30,29 @@
 
 需要时说明每张图的用途，例如一张提供服装造型，另一张只提供配色或笔触。风格参考不会自动带入图中的人物、服饰或故事。同一设计的连续修改会沿用已确认的参考状态，包括“没有参考图”；换成新主体时重新确认，除非你明确要求沿用原来的选择。
 
-没有风格参考图，也没有指定风格时，风格段使用轮廓清楚、配色有序、纹理克制等中性视觉目标。
+没有风格参考图，也没有指定风格时，提示词用清楚的轮廓、有序的配色和适量的纹理描述画面。
 
-## 可以覆盖的默认设置
+## 角色设定图的展示要求
 
-- 默认全身、自然静态展示，姿势符合角色身体结构并保持稳定。
+- 角色按自身的身体结构自然站立，脚掌着地，全身完整入画。
 - 毛发、头发、尾毛和衣物保持静止，肢体轮廓与道具清楚可辨。
-- 使用柔和均匀的照明和简洁中性背景，保留原有配色。
+- 使用纯色奶油白背景和柔和均匀的环境光照，让原有配色清楚可辨。
 - 结构可读性优先于装饰，同时保留指定的美术特征。
 
-你明确要求的动作、取景、照明、背景或艺术探索优先。技能不会默认把所有设计改成写实风格或三维渲染。
+需要剧情画面时，可以指定动作和取景。角色设定图和角色板都保留所选画风。
 
 具有文化特点的服装和具体造型仍可正常设计。国家、地域、文化归属或历史年代等标签，只有你明确要求写进提示词时才加入；不会根据姓名推断，也不会自动从背景资料中转写。角色的视觉年龄和生命阶段仍然保留。
 
 ## 生成工具适配
 
-默认输出通用自然语言，不预设图像生成平台。需要特定输入格式时，可以说明使用哪个工具。技能不会自动添加画幅比例、模型版本或其他参数；专用设置与排除字段只在用户要求且工具支持时适配，语法不确定时需核对对应工具的文档。
+可以为某一步指定平台，该步按对应规范写。只借用参考图的画风设计新角色时，仍按文生图处理。交付标题只写角色名、用途和语言，默认省去平台名、画幅参数及画幅推荐。
 
 本仓库提供提示词编写指令，不包含图像生成后端。
 
 ## 安装
 
 1. 下载本仓库，将内容保留在名为 `character-prompt-generator` 的文件夹中。
-2. 把完整文件夹复制到宿主配置的技能目录，保留 `SKILL.md` 和 `agents/`。
+2. 把完整文件夹复制到宿主配置的技能目录，保留 `SKILL.md`、`agents/` 和 `references/`。
 3. 按宿主的技能发现或加载机制使用。具体位置及启用方式以宿主设置为准。
 
 如果已经存在经过定制的副本，先保留并比较差异，再决定替换哪些文件。支持 `$skill-name` 调用的宿主可以使用 `$character-prompt-generator`；其他宿主请通过其界面选择技能。
@@ -99,20 +94,12 @@ $character-prompt-generator
 
 ## 简短输出演示
 
-以下仅为文本示例，没有生成图片，也没有进行实际建模适用性验证。
-
 ```text
-内容：一只白身黑尾的四足小兽，头部长有一根角，药包稳妥固定在身体侧面。
-风格：轮廓清楚，配色有序，纹理适量，材质分区明确。
-造型构图：平视全身展示，四足自然着地，尾巴与后腿轮廓分离，柔和均匀照明，简洁中性背景。
+一只白身黑尾的四足小兽自然站立，头上长着一根角，侧腹系着药包。尾巴与后腿的轮廓彼此分开。平视全身，四足着地。纯色奶油白背景，柔和均匀的环境光照，皮毛与药包的纹理清楚可辨。
 ```
 
 ```text
-Content: A small four-legged creature with a white body, a black tail,
-one horn on its head, and a medicine satchel secured at its side.
-Style: Clear contours, orderly colors, restrained texture, and distinct material areas.
-Form and composition: Eye-level full-body view, paws resting naturally on the ground,
-tail silhouette separated from the hind legs, soft even lighting, simple neutral background.
+A small white creature with a black tail and a single horn stands naturally on all four feet. A medicine satchel is fastened at its flank. The tail falls clear of the hind legs. Frame the full body at eye level against a solid cream-white background. Soft, even ambient lighting reveals the textures of the fur and the satchel.
 ```
 
 ## 限制与目录结构
@@ -123,6 +110,7 @@ tail silhouette separated from the hind legs, soft even lighting, simple neutral
 character-prompt-generator/
 ├── SKILL.md
 ├── agents/openai.yaml
+├── references/character-board.md
 ├── README.md
 ├── README.zh-CN.md
 ├── .gitattributes
